@@ -1,0 +1,6 @@
+00:00 +0: loading R:/flutter-tools/hotel7-work/test/navigation_test.dart
+00:00 +0: guard returns to booking with all query parameters
+00:02 +1: indexed stack restores the hotel after switching tabs
+00:02 +2: custom URI keeps the nights parameter and creates a back stack
+00:02 +3: unknown routes show errorBuilder and can recover
+00:02 +4: All tests passed!
