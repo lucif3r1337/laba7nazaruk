@@ -35,13 +35,14 @@ GoRouter createRouter(
     initialLocation: initialLocation,
     refreshListenable: session,
     redirect: (context, state) {
-      final uri = state.uri;
-      if (uri.scheme == 'trip') {
+      var uri = state.uri;
+      final isDeepLink = uri.scheme == 'trip';
+      if (isDeepLink) {
         if (uri.host != 'app') return '/not-found';
-        return Uri(
+        uri = Uri(
           path: uri.path,
           query: uri.hasQuery ? uri.query : null,
-        ).toString();
+        );
       }
       if (uri.path == '/') return '/hotels';
       if (_isBooking(uri) && !session.isSignedIn) {
@@ -53,7 +54,7 @@ GoRouter createRouter(
       if (uri.path == '/login' && session.isSignedIn) {
         return _safeReturn(uri.queryParameters['from']) ?? '/trips';
       }
-      return null;
+      return isDeepLink ? uri.toString() : null;
     },
     errorBuilder: (context, state) =>
         ErrorScreen(message: 'Невідомий маршрут: ${state.uri.path}'),

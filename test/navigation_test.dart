@@ -30,7 +30,7 @@ void main() {
   ) async {
     final router = await open(
       tester,
-      '/hotels/dnipro/book?city=Kyiv&nights=3&room=terrace',
+      'trip://app/hotels/dnipro/book?city=Kyiv&nights=3&room=terrace',
     );
     expect(find.text('Увійдіть для бронювання'), findsOneWidget);
     await tester.enterText(find.byKey(const Key('login-name')), 'Роман');
