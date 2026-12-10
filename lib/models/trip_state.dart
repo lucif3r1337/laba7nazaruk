@@ -41,7 +41,14 @@ class Trip {
 class TripState extends ChangeNotifier {
   final _favorites = <String>{};
   final _trips = <Trip>[
-    Trip(hotel: hotels[2], room: hotels[2].rooms.first, nights: 2, guests: 1, note: '', past: true),
+    Trip(
+      hotel: hotels[2],
+      room: hotels[2].rooms.first,
+      nights: 2,
+      guests: 1,
+      note: '',
+      past: true,
+    ),
   ];
 
   List<Trip> get trips => List.unmodifiable(_trips);

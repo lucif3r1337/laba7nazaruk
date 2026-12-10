@@ -16,7 +16,10 @@ class SearchScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Text('Житло для подорожі', style: Theme.of(context).textTheme.headlineMedium),
+          Text(
+            'Житло для подорожі',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
           const SizedBox(height: 8),
           const Text('Виберіть місто та тривалість поїздки.'),
           const SizedBox(height: 18),
@@ -29,7 +32,9 @@ class SearchScreen extends StatelessWidget {
                 DropdownMenuItem(value: city.key, child: Text(city.value)),
             ],
             onChanged: (city) {
-              if (city != null) context.go(StayQuery(city, query.nights).address('/hotels'));
+              if (city != null) {
+                context.go(StayQuery(city, query.nights).address('/hotels'));
+              }
             },
           ),
           const SizedBox(height: 10),
@@ -37,9 +42,15 @@ class SearchScreen extends StatelessWidget {
             key: ValueKey('nights-${query.nights}'),
             initialValue: query.nights,
             decoration: const InputDecoration(labelText: 'Кількість ночей'),
-            items: List.generate(14, (i) => DropdownMenuItem(value: i + 1, child: Text('${i + 1} ноч.'))),
+            items: List.generate(
+              14,
+              (i) =>
+                  DropdownMenuItem(value: i + 1, child: Text('${i + 1} ноч.')),
+            ),
             onChanged: (nights) {
-              if (nights != null) context.go(StayQuery(query.city, nights).address('/hotels'));
+              if (nights != null) {
+                context.go(StayQuery(query.city, nights).address('/hotels'));
+              }
             },
           ),
           const SizedBox(height: 16),
@@ -60,7 +71,12 @@ class SearchScreen extends StatelessWidget {
 }
 
 class HotelScreen extends StatelessWidget {
-  const HotelScreen({super.key, required this.hotel, required this.query, required this.state});
+  const HotelScreen({
+    super.key,
+    required this.hotel,
+    required this.query,
+    required this.state,
+  });
   final Hotel hotel;
   final StayQuery query;
   final TripState state;
@@ -75,7 +91,11 @@ class HotelScreen extends StatelessWidget {
           builder: (context, _) => IconButton(
             tooltip: 'Змінити обране',
             onPressed: () => state.toggleFavorite(hotel.id),
-            icon: Icon(state.isFavorite(hotel.id) ? Icons.favorite : Icons.favorite_border),
+            icon: Icon(
+              state.isFavorite(hotel.id)
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+            ),
           ),
         ),
       ],
@@ -92,7 +112,10 @@ class HotelScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.bedroom_parent_outlined, size: 40),
                 const SizedBox(height: 10),
-                Text(hotel.name, style: Theme.of(context).textTheme.headlineMedium),
+                Text(
+                  hotel.name,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
                 Text('${cities[hotel.city]} · Ночей: ${query.nights}'),
                 const SizedBox(height: 8),
                 Text(hotel.description),
@@ -107,14 +130,19 @@ class HotelScreen extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.king_bed_outlined),
               title: Text(room.name),
-              subtitle: Text('${room.price} ₴ / ніч · до ${room.capacity} гостей'),
+              subtitle: Text(
+                '${room.price} ₴ / ніч · до ${room.capacity} гостей',
+              ),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.go(query.address('/hotels/${hotel.id}/rooms/${room.id}')),
+              onTap: () => context.go(
+                query.address('/hotels/${hotel.id}/rooms/${room.id}'),
+              ),
             ),
           ),
         const SizedBox(height: 12),
         FilledButton.icon(
-          onPressed: () => context.go(query.address('/hotels/${hotel.id}/book')),
+          onPressed: () =>
+              context.go(query.address('/hotels/${hotel.id}/book')),
           icon: const Icon(Icons.event_available),
           label: const Text('Бронювати'),
         ),
@@ -124,7 +152,12 @@ class HotelScreen extends StatelessWidget {
 }
 
 class RoomScreen extends StatelessWidget {
-  const RoomScreen({super.key, required this.hotel, required this.room, required this.query});
+  const RoomScreen({
+    super.key,
+    required this.hotel,
+    required this.room,
+    required this.query,
+  });
   final Hotel hotel;
   final Room room;
   final StayQuery query;
@@ -141,7 +174,9 @@ class RoomScreen extends StatelessWidget {
         Text('За ${query.nights} ноч.: ${room.price * query.nights} ₴'),
         const SizedBox(height: 20),
         FilledButton(
-          onPressed: () => context.go(query.address('/hotels/${hotel.id}/book', room: room.id)),
+          onPressed: () => context.go(
+            query.address('/hotels/${hotel.id}/book', room: room.id),
+          ),
           child: const Text('Бронювати номер'),
         ),
       ],

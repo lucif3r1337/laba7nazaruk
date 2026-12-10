@@ -31,8 +31,13 @@ class _TripAppState extends State<TripApp> {
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff156571), surface: const Color(0xfff8f6f0)),
-      inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: const Color(0xff156571),
+        surface: const Color(0xfff8f6f0),
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        border: OutlineInputBorder(),
+      ),
     ),
     routerConfig: _router,
   );

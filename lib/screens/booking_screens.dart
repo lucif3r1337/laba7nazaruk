@@ -31,7 +31,10 @@ class _LoginScreenState extends State<LoginScreen> {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Text('Увійдіть для бронювання', style: Theme.of(context).textTheme.headlineSmall),
+          Text(
+            'Увійдіть для бронювання',
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
           const SizedBox(height: 8),
           const Text('У навчальному застосунку достатньо ввести ім’я.'),
           if (widget.originalAddress != null) ...[
@@ -43,16 +46,22 @@ class _LoginScreenState extends State<LoginScreen> {
             key: const Key('login-name'),
             controller: _name,
             decoration: const InputDecoration(labelText: 'Ваше ім’я'),
-            validator: (value) => (value ?? '').trim().isEmpty ? 'Вкажіть ім’я.' : null,
+            validator: (value) =>
+                (value ?? '').trim().isEmpty ? 'Вкажіть ім’я.' : null,
           ),
           const SizedBox(height: 14),
           FilledButton(
             onPressed: () {
-              if (_form.currentState!.validate()) widget.session.signIn(_name.text);
+              if (_form.currentState!.validate()) {
+                widget.session.signIn(_name.text);
+              }
             },
             child: const Text('Увійти'),
           ),
-          TextButton(onPressed: () => context.go('/hotels'), child: const Text('До пошуку')),
+          TextButton(
+            onPressed: () => context.go('/hotels'),
+            child: const Text('До пошуку'),
+          ),
         ],
       ),
     ),
@@ -61,7 +70,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({
-    super.key, required this.hotel, required this.room, required this.query, required this.state,
+    super.key,
+    required this.hotel,
+    required this.room,
+    required this.query,
+    required this.state,
   });
   final Hotel hotel;
   final Room room;
@@ -87,7 +100,10 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Future<void> _selectGuests() async {
-    final address = widget.query.address('/hotels/${widget.hotel.id}/book/guests', room: widget.room.id);
+    final address = widget.query.address(
+      '/hotels/${widget.hotel.id}/book/guests',
+      room: widget.room.id,
+    );
     final result = await context.push<int>(address, extra: _guests);
     if (mounted && result != null) setState(() => _guests = result);
   }
@@ -101,8 +117,14 @@ class _BookingScreenState extends State<BookingScreen> {
         title: const Text('Відкинути зміни?'),
         content: const Text('Кількість гостей або примітку ще не збережено.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Залишитися')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Відкинути')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Залишитися'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Відкинути'),
+          ),
         ],
       ),
     );
@@ -126,8 +148,13 @@ class _BookingScreenState extends State<BookingScreen> {
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text(widget.hotel.name, style: Theme.of(context).textTheme.headlineSmall),
-            Text('${widget.room.name} · ${cities[widget.query.city]} · Ночей: ${widget.query.nights}'),
+            Text(
+              widget.hotel.name,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            Text(
+              '${widget.room.name} · ${cities[widget.query.city]} · Ночей: ${widget.query.nights}',
+            ),
             const SizedBox(height: 14),
             OutlinedButton.icon(
               onPressed: _selectGuests,
@@ -139,17 +166,25 @@ class _BookingScreenState extends State<BookingScreen> {
               key: const Key('booking-note'),
               controller: _note,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(labelText: 'Примітка (необов’язково)'),
+              decoration: const InputDecoration(
+                labelText: 'Примітка (необов’язково)',
+              ),
             ),
             const SizedBox(height: 16),
             Text('Разом: ${widget.query.nights * widget.room.price} ₴'),
             const SizedBox(height: 12),
             FilledButton(
               onPressed: () {
-                widget.state.addTrip(Trip(
-                  hotel: widget.hotel, room: widget.room, nights: widget.query.nights,
-                  guests: _guests, note: _note.text.trim(), past: false,
-                ));
+                widget.state.addTrip(
+                  Trip(
+                    hotel: widget.hotel,
+                    room: widget.room,
+                    nights: widget.query.nights,
+                    guests: _guests,
+                    note: _note.text.trim(),
+                    past: false,
+                  ),
+                );
                 context.go('/trips');
               },
               child: const Text('Підтвердити бронювання'),
@@ -162,9 +197,15 @@ class _BookingScreenState extends State<BookingScreen> {
 }
 
 class GuestsScreen extends StatefulWidget {
-  const GuestsScreen({super.key, required this.initialValue, required this.capacity});
+  const GuestsScreen({
+    super.key,
+    required this.initialValue,
+    required this.capacity,
+    required this.fallbackAddress,
+  });
   final int initialValue;
   final int capacity;
+  final String fallbackAddress;
 
   @override
   State<GuestsScreen> createState() => _GuestsScreenState();
@@ -190,12 +231,34 @@ class _GuestsScreenState extends State<GuestsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconButton(tooltip: 'Менше гостей', onPressed: _guests > 1 ? () => setState(() => _guests--) : null, icon: const Icon(Icons.remove)),
-              Text('$_guests', style: Theme.of(context).textTheme.headlineMedium),
-              IconButton(tooltip: 'Більше гостей', onPressed: _guests < widget.capacity ? () => setState(() => _guests++) : null, icon: const Icon(Icons.add)),
+              IconButton(
+                tooltip: 'Менше гостей',
+                onPressed: _guests > 1 ? () => setState(() => _guests--) : null,
+                icon: const Icon(Icons.remove),
+              ),
+              Text(
+                '$_guests',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              IconButton(
+                tooltip: 'Більше гостей',
+                onPressed: _guests < widget.capacity
+                    ? () => setState(() => _guests++)
+                    : null,
+                icon: const Icon(Icons.add),
+              ),
             ],
           ),
-          FilledButton(onPressed: () => context.pop(_guests), child: const Text('Обрати гостей')),
+          FilledButton(
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop(_guests);
+              } else {
+                context.go(widget.fallbackAddress);
+              }
+            },
+            child: const Text('Обрати гостей'),
+          ),
         ],
       ),
     ),
